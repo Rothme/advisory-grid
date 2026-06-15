@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import heroBg from "./assets/hero-bg.jpg";
 
 /* =========================================================================
    ADVISORY GRID — Credit Ratings, Credit Risk & Capital Advisory
@@ -597,27 +598,45 @@ function HomePage({ setPage }) {
       {/* HERO */}
       <section
         style={{
-          background: `linear-gradient(135deg, ${NAVY} 0%, ${DEEP_BLUE} 100%)`,
-          color: "#fff",
           position: "relative",
           overflow: "hidden",
           paddingTop: 64,
+          color: "#fff",
         }}
       >
         <div
           style={{
             position: "absolute",
+            inset: 0,
+            backgroundImage: `url(${heroBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 35%",
+            zIndex: 0,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(115deg, ${NAVY} 0%, ${NAVY} 30%, rgba(11,15,28,0.78) 55%, rgba(11,15,28,0.45) 100%)`,
+            zIndex: 1,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
             top: "-10%",
             right: "-6%",
-            opacity: 0.5,
+            opacity: 0.35,
             pointerEvents: "none",
+            zIndex: 1,
           }}
           className="ag-hero-grid"
         >
           <RatingGrid size={14} cell={20} gap={6} />
         </div>
 
-        <Container style={{ paddingTop: 96, paddingBottom: 120, position: "relative" }}>
+        <Container style={{ paddingTop: 96, paddingBottom: 120, position: "relative", zIndex: 2 }}>
           <div style={{ maxWidth: 680 }}>
             <Reveal>
               <Eyebrow>Strategic Credit, Rating &amp; Capital Advisory</Eyebrow>
@@ -659,7 +678,7 @@ function HomePage({ setPage }) {
         </Container>
 
         {/* Credibility strip */}
-        <Container style={{ paddingBottom: 0 }}>
+        <Container style={{ paddingBottom: 0, position: "relative", zIndex: 2, background: "rgba(11,15,28,0.55)" }}>
           <Reveal delay={320}>
             <div
               style={{
